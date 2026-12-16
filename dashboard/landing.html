@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ACG — Agentic Commerce Gateway</title>
+<meta name="description" content="ACG is the transaction layer for agentic commerce: a published protocol and deterministic control plane that lets AI buyers transact with a merchant without ever holding money authority." />
+<meta name="theme-color" id="themeColor" content="#f5f5f0" />
+<meta property="og:title" content="ACG — Agentic Commerce Gateway" />
+<meta property="og:description" content="AI buyers can shop. They can't touch the money. A published protocol and deterministic control plane for safe AI commerce." />
+<meta property="og:image" content="/landing/dashboard.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Cpath d='M10 7l-3 4v13a2 2 0 002 2h14a2 2 0 002-2V11l-3-4H10zm-3 4h18M20 14a4 4 0 01-8 0' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<script>try{var t=localStorage.getItem('acg-theme')||'light';document.documentElement.dataset.theme=t;var m=document.getElementById('themeColor');if(m)m.content=t==='dark'?'#111318':'#f5f5f0'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/landing/landing.css" />
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="ACG home">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      <span>ACG<small>Agentic Commerce Gateway</small></span>
+    </a>
+    <div class="nav-links" aria-label="Sections">
+      <a href="#journey">How it works</a>
+      <a href="#trust">Trust model</a>
+      <a href="#failure">Failure recovery</a>
+      <a href="#proof">Proof</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="btn btn-primary" href="/app">Live demo</a>
+      <a class="sig" href="https://github.com/sanket-sonwane" target="_blank" rel="noopener" aria-label="Built by Sanket Sonwane — GitHub profile">
+        <span class="sig-built">built by</span>
+        <span class="sig-name">Sanket</span>
+        <span class="sig-caret" aria-hidden="true"></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="iconMenu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg id="iconClose" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="wrap">
+      <a href="#journey">How it works <span class="mm-arrow" aria-hidden="true">→</span></a>
+      <a href="#trust">Trust model <span class="mm-arrow" aria-hidden="true">→</span></a>
+      <a href="#failure">Failure recovery <span class="mm-arrow" aria-hidden="true">→</span></a>
+      <a href="#proof">Proof <span class="mm-arrow" aria-hidden="true">→</span></a>
+      <a href="#interop">Interop <span class="mm-arrow" aria-hidden="true">→</span></a>
+      <a class="mm-cta" href="/app">Open the live demo <span class="mm-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Agentic commerce · protocol v0.1</span>
+      <h1 aria-label="AI buyers can shop. They can't touch the money.">
+        <span class="w" style="--i:0">AI</span> <span class="w" style="--i:1">buyers</span> <span class="w" style="--i:2">can</span> <span class="w" style="--i:3">shop.</span><br />
+        <span class="w" style="--i:4">They</span> <span class="w" style="--i:5">can’t</span> <span class="w" style="--i:6">touch</span> <span class="w" style="--i:7"><em>the money.</em></span>
+      </h1>
+      <p class="hero-sub">One protocol for AI buyers. One deterministic control plane for money. Discover, checkout, approve, pay, prove — end to end.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/app">Open the live demo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#trust">See how the money is protected</a>
+      </div>
+      <div class="hero-proof">
+        <span class="chip"><span class="dot"></span>340 tests green</span>
+        <span class="chip"><span class="dot"></span>Unknown-buyer certified</span>
+        <span class="chip amber"><span class="dot"></span>Test mode · live-ready</span>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="shot-frame">
+        <div class="shot-bar"><i></i><i></i><i></i><span>acg / shop</span></div>
+        <img src="/landing/dashboard.png" alt="ACG dashboard showing a completed purchase with order approval, payment card and proof panel" width="1917" height="872" />
+      </div>
+      <div class="float-pill fp-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div>5 safety checks passed<small>deterministic, server-side</small></div></div>
+      <div class="float-pill fp-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div>Audit chain intact<small>signed head anchor verified</small></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= JOURNEY ================= -->
+<section class="band" id="journey">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">The 30-second transaction</span>
+      <h2>From craving to proof in <span class="u">ten steps.</span></h2>
+      <p>Buyers send <span class="rotator" id="rotator" style="min-width:14ch">IDs only</span> — merchants own price, stock and money.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h3>User intent</h3><p>“Chicken biryani for four, under ₹800.”</p></div>
+      <div class="step"><h3>Discover</h3><p>Reads the manifest + machine-readable catalog.</p></div>
+      <div class="step"><h3>Checkout + 5 gates</h3><p>Server prices it, runs 5 checks, reserves stock.</p><span class="tag authority">merchant owns price</span></div>
+      <div class="step"><h3>User approves</h3><p>Browser signs Ed25519 consent — not a button click.</p><span class="tag authority">server-verified</span></div>
+      <div class="step"><h3>Re-validate</h3><p>Price, stock, policy, consent — rechecked before money moves.</p><span class="tag">TOCTOU guard</span></div>
+      <div class="step"><h3>Razorpay pays</h3><p>Checkout modal or saved-card token. HMAC verified server-side.</p><span class="tag amber">payment moment</span></div>
+      <div class="step"><h3>One order</h3><p>Verified payment → exactly one order, terms locked.</p></div>
+      <div class="step"><h3>Signed artifacts</h3><p>Mandate → policy → receipt. All Ed25519-signed.</p></div>
+      <div class="step"><h3>Hash-chained audit</h3><p>Append-only log with a signed head anchor.</p></div>
+      <div class="step"><h3>Proof</h3><p>Money Story for shoppers. Offline verifier for auditors.</p><span class="tag">offline verifier</span></div>
+    </div>
+    <div class="prompt-callout reveal">
+      <span class="who">Try it with</span>
+      <q>Buy ingredients for chicken biryani for four people under ₹800</q>
+      <span class="chip">45 products · 9 categories · INR</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="band band-soft" id="problem">
+  <div class="wrap">
+    <div class="two-col reveal">
+      <div class="prob bad">
+        <h3>Today</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>AI can understand a shopping request, but merchants expose webpages — not machine-readable commerce.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>Handing an LLM a payment credential is unsafe: it can set price, skip limits, retry blindly or double-charge.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg><span>Demos stop at chat or a fake “paid” badge — failure, retries and proof are afterthoughts.</span></li>
+        </ul>
+      </div>
+      <div class="prob good">
+        <h3>With ACG</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>A published protocol: any independent buyer can transact with a merchant it has never seen the code of.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Reasoning is separated from authority: the AI proposes, a deterministic control plane decides, the user approves.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><span>Real Razorpay test-mode integration, honest failure recovery, and evidence anyone can verify offline.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pullquote reveal">“An AI should be able to shop for a user <span>without becoming the owner of the user’s money.</span>”</p>
+  </div>
+</section>
+
+<!-- ================= TRUST BOUNDARY ================= -->
+<section class="band" id="trust">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">The trust boundary</span>
+      <h2>AI reasons. Controls decide. <span class="u">Payment executes.</span></h2>
+      <p>Models propose. Deterministic code authorizes. Only then does money move. This boundary is built for real payments — the live demo just runs in test mode.</p>
+    </div>
+    <div class="boundary">
+      <div class="reveal">
+        <div class="plane">
+          <div class="plane-label"><b>Reasoning plane</b><span>untrusted · flexible · LLM</span></div>
+          <div class="nodes">
+            <div class="node">AI Buyer<small>understands, proposes a basket</small></div>
+            <div class="node">Merchant Agent<small>advises, proposes alternatives</small></div>
+          </div>
+        </div>
+        <div class="flow-line">published HTTP/JSON protocol + 9 schemas</div>
+        <div class="trust-line">trust boundary</div>
+        <div class="plane trust">
+          <div class="plane-label"><b>Deterministic control plane</b><span>trusted · pure functions</span></div>
+          <div class="checks">
+            <span class="check">delegation expiry</span><span class="check">category allow-list</span>
+            <span class="check">quantity limit</span><span class="check">spend limit</span>
+            <span class="check">stock truth</span><span class="check">server-owned pricing</span>
+            <span class="check">user assertion</span><span class="check">execution mandate</span>
+            <span class="check">policy decision</span><span class="check">idempotency + C-1/2/3</span>
+          </div>
+          <div class="payment-node"><span>Payment boundary · Razorpay (test mode)</span><span>never called by an LLM</span></div>
+        </div>
+        <div class="flow-line">hash-chained audit · signed AP2-inspired artifacts</div>
+        <div class="plane">
+          <div class="plane-label"><b>Evidence plane</b><span>append-only · offline-verifiable</span></div>
+          <div class="nodes">
+            <div class="node">Money Story<small>plain-English consumer view</small></div>
+            <div class="node">Standalone verifier<small>no DB, no private key</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="can-cant reveal">
+        <div class="cc can"><h4>The AI can</h4><ul><li>understand a natural-language request</li><li>discover products and compare packs</li><li>build a basket of IDs and quantities</li><li>propose a substitute — never apply it silently</li><li>explain the total and the outcome</li></ul></div>
+        <div class="cc cant"><h4>The AI cannot</h4><ul><li>set or alter a price</li><li>raise a spending limit or skip a check</li><li>hold payment credentials or call Razorpay</li><li>reopen a completed, declined or cancelled session</li><li>confirm “paid” without server-verified evidence</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section class="band band-soft" id="safety">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">Safety, concretely</span>
+      <h2>Named guarantees. <span class="u">Enforced in code.</span></h2>
+      <p>Three invariants that make money bugs impossible to ship.</p>
+    </div>
+    <div class="safety-grid reveal">
+      <div class="s-card"><span class="code">C-1 · AMOUNT BINDING</span><h3>Approved = order = paid.</h3><p>Any mismatch in the amount fails closed before payment.</p></div>
+      <div class="s-card"><span class="code">C-2 · TERMINAL STATE</span><h3>Finished means finished.</h3><p>Completed, declined, cancelled never reopen — not even from a late callback.</p></div>
+      <div class="s-card"><span class="code">C-3 · FINALIZER GUARD</span><h3>Last step, valid state only.</h3><p>Invalid transitions mutate nothing. One payment, one order.</p></div>
+    </div>
+    <div class="ladder reveal">
+      <h3>Checked twice, on purpose.</h3>
+      <p>Validated at checkout — then re-checked right before money moves.</p>
+      <ol>
+        <li>price / terms</li><li>delegation</li><li>stock (actual + available)</li><li>policy</li><li>user-signed intent</li><li>execution mandate</li><li class="final">Razorpay</li>
+      </ol>
+      <div class="gates">
+        <span class="chip">spending limit</span><span class="chip">category allow-list</span><span class="chip">quantity limit</span><span class="chip">delegation expiry</span><span class="chip">stock availability</span>
+        <span class="chip amber">price change → explicit re-confirmation</span>
+        <span class="chip">idempotent retries · no double charge</span>
+      </div>
+      <div class="error-chips">
+        <span>PRICE_CHANGED</span><span>STOCK_UNAVAILABLE</span><span>SPEND_LIMIT_EXCEEDED</span><span>PAYMENT_BLOCKED</span><span>CONFIRMATION_STALE</span><span>+ 13 more structured codes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAILURE ================= -->
+<section class="band" id="failure">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">Failure is a feature</span>
+      <h2>When it breaks, <span class="u">nothing is charged.</span></h2>
+      <p>The stopped path gets the same care as the happy path.</p>
+    </div>
+    <div class="tabs reveal" role="tablist" aria-label="Failure scenarios">
+      <button class="tab on" data-scen="stock" role="tab" aria-selected="true">Stock disappears</button>
+      <button class="tab" data-scen="limit" role="tab" aria-selected="false">Over the limit</button>
+      <button class="tab" data-scen="pending" role="tab" aria-selected="false">Gateway delayed</button>
+    </div>
+    <div class="scen">
+      <div class="timeline reveal" id="scenTimeline" aria-live="polite"></div>
+      <div class="stamp reveal" id="scenStamp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="band band-dark" id="proof">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">Proof, not promises</span>
+      <h2>Signed. Chained. <span class="u">Verifiable offline.</span></h2>
+      <p>Every approval is signed. Every event is chained. Verify with just a public key.</p>
+    </div>
+    <div class="proof-chain reveal">
+      <div class="artifact"><span class="mono">step 1</span><h4>UserIntentAssertion</h4><p>Ed25519 key lives in the browser. Never leaves the device.</p></div>
+      <div class="artifact"><span class="mono">step 2</span><h4>Intent Mandate</h4><p>Merchant-signed scope: buyer, intent, limits, expiry, nonce.</p></div>
+      <div class="artifact"><span class="mono">step 3</span><h4>Execution Mandate</h4><p>Binds approved total, items, session and consent hash.</p></div>
+      <div class="artifact"><span class="mono">step 4</span><h4>Policy Decision</h4><p>All five checks recorded with details and amount.</p></div>
+      <div class="artifact"><span class="mono">step 5</span><h4>Decision Receipt</h4><p>Links mandates, Razorpay IDs and verified outcome.</p></div>
+    </div>
+    <div class="hash-link reveal" aria-label="Hash chained audit illustration">
+      <span>genesis</span><em>→</em><span>discover</span><em>→</em><span>checkout_created</span><em>→</em><span>payment_verified</span><em>→</em><span>order_created</span><em>→</em><span>head 🔏 signed</span>
+    </div>
+    <div class="proof-panels">
+      <div class="code-panel reveal">
+        <header><i></i> verify_ap2.py — offline, no DB, no private key</header>
+<pre><span class="dim">$</span> python scripts/verify_ap2.py artifacts/evidence_bundle_final.json
+<span class="pk">payload hash</span>   <span class="ok">VALID</span>
+<span class="pk">signature</span>      <span class="ok">VALID</span>  <span class="dim">(merchant-key-01)</span>
+<span class="pk">cross-links</span>    <span class="ok">VALID</span>  <span class="dim">receipt → policy → execution → intent</span>
+<span class="pk">live state</span>     <span class="warn">NOT_VERIFIABLE_FROM_ARTIFACTS</span>
+<span class="dim">result: VALID — exit 0</span></pre>
+      </div>
+      <div class="code-panel reveal">
+        <header><i></i> GET /.well-known/merchant — capability manifest</header>
+<pre>{
+  <span class="pk">"protocol"</span>: <span class="ok">"acg/0.1"</span>,
+  <span class="pk">"capabilities"</span>: [<span class="ok">"discovery"</span>, <span class="ok">"catalog"</span>, <span class="ok">"inventory"</span>,
+    <span class="ok">"pricing"</span>, <span class="ok">"checkout"</span>, <span class="ok">"payment"</span>, <span class="ok">"fulfillment"</span>,
+    <span class="ok">"orders"</span>, <span class="ok">"provenance"</span>],
+  <span class="pk">"payment"</span>: { <span class="pk">"provider"</span>: <span class="ok">"razorpay"</span>, <span class="pk">"test_mode"</span>: <span class="warn">true</span> },
+  <span class="pk">"verification"</span>: { <span class="pk">"algorithm"</span>: <span class="ok">"Ed25519"</span> }
+}</pre>
+      </div>
+    </div>
+    <div class="honest-note reveal"><span>⚠</span><div><b>Honest by design.</b> The verifier proves artifacts — signatures, hashes, cross-links — not live state. It reports stock, settlement and real-world intent as <span class="mono">NOT_VERIFIABLE_FROM_ARTIFACTS</span> instead of guessing. Artifacts are <b>AP2-inspired</b>, not full AP2 compliance.</div></div>
+  </div>
+</section>
+
+<!-- ================= INTEROP ================= -->
+<section class="band" id="interop">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">Bring your own buyer</span>
+      <h2>Bring your own buyer. <span class="u">It just works.</span></h2>
+      <p>Two independent clients, HTTP/JSON only. The certification client imports zero merchant code.</p>
+    </div>
+    <div class="lanes reveal">
+      <div class="lane"><h4>AI Buyer</h4><p>LLM tool loop with a deterministic approval gate.</p><span class="badge">SHOP · TRANSACTIONS · OPS</span></div>
+      <div class="lane"><h4>Buyer-B</h4><p>Separate deterministic client. No shared imports.</p><span class="badge">10 / 10 INTEROP PASS</span></div>
+      <div class="lane"><h4>Unknown Buyer</h4><p>Stdlib + schemas only. Never saw the merchant code.</p><span class="badge">3 / 3 CERTIFIED · 0 IMPORTS</span></div>
+    </div>
+    <div class="proto-bar reveal" aria-label="Public protocol endpoints">
+      <span>GET /.well-known/merchant</span><span>POST /discover</span><span>GET /catalog/packs/{id}</span><span>POST /checkout_sessions</span><span>POST /checkout_sessions/{id}/complete</span><span>GET /orders</span><span>GET /provenance/{id}</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="band band-soft" id="gallery">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">Inside the product</span>
+      <h2>One truth, three views: shopper, operator, auditor.</h2>
+    </div>
+    <div class="gallery reveal">
+      <figure class="shot"><img loading="lazy" src="/landing/dashboard.png" alt="Shop view with order-ready bill, safety chips and Approve button" /><figcaption><b>Shop</b>Conversational checkout, safety summary chips, approval before money moves.</figcaption></figure>
+      <figure class="shot"><img loading="lazy" src="/landing/price-reason.png" alt="Cancelled checkout showing nothing was charged and the reason" /><figcaption><b>Proof on failure</b>A cancelled checkout explains why — and confirms nothing was charged.</figcaption></figure>
+      <figure class="shot"><img loading="lazy" src="/landing/limit-rejected.png" alt="Quantity limit rejection from the merchant control plane" /><figcaption><b>Control plane refusal</b>The limit is enforced server-side, with a structured error.</figcaption></figure>
+      <figure class="shot"><img loading="lazy" src="/landing/razorpay-transactions.png" alt="Razorpay test-mode dashboard listing captured payments" /><figcaption><b>Real Razorpay integration</b>Test-mode payments with server-verified HMAC callbacks — never simulated.</figcaption></figure>
+    </div>
+    <div class="video-wrap reveal">
+      <video controls muted playsinline preload="metadata" poster="/landing/demo-poster.jpg" aria-label="ACG demo clip">
+        <source src="/landing/demo-clip.mp4" type="video/mp4" />
+        Your browser does not support embedded video. <a href="/landing/demo-clip.mp4">Download the demo clip</a>.
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCOREBOARD ================= -->
+<section class="band" id="scoreboard">
+  <div class="wrap">
+    <div class="band-head reveal">
+      <span class="eyebrow">Scoreboard & scope</span>
+      <h2>Credible numbers. <span class="u">Honest boundaries.</span></h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b><span data-count="340">340</span></b><span>backend tests green</span></div>
+      <div class="stat"><b><span data-count="26">26</span></b><span>frontend truth tests</span></div>
+      <div class="stat"><b><span data-count="3">3</span> / 3</b><span>Unknown Buyer certified</span></div>
+      <div class="stat"><b><span data-count="10">10</span> / 10</b><span>Buyer-B interop</span></div>
+      <div class="stat"><b><span data-count="5">5</span></b><span>gating rules</span></div>
+      <div class="stat"><b><span data-count="18">18</span></b><span>error codes</span></div>
+      <div class="stat"><b><span data-count="9">9</span></b><span>schemas · capabilities</span></div>
+      <div class="stat"><b><span data-count="45">45</span></b><span>demo products</span></div>
+    </div>
+    <div class="two-col reveal">
+      <div class="prob good"><h3>What ACG is</h3><ul><li><span>A reference implementation of a machine-readable commerce protocol.</span></li><li><span>Real Razorpay test-mode integration with saved-card mandates, Checkout modal and reconciliation.</span></li><li><span>An AP2-inspired artifact chain with browser-signed consent and an offline verifier.</span></li></ul></div>
+      <div class="prob bad"><h3>What it isn’t</h3><ul><li><span>Full ACP or AP2 production compliance.</span></li><li><span>This deployment runs test mode — the boundary is built for live keys.</span></li><li><span>Refunds, returns, logistics tracking or KYC.</span></li></ul></div>
+    </div>
+    <p class="mono" style="margin-top:16px;color:var(--muted)">Snapshot from the project’s final release audit — see README for details. Re-verify before publishing.</p>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA & FOOTER ================= -->
+<section class="band band-dark" id="start">
+  <div class="wrap">
+    <span class="eyebrow reveal">Why it matters</span>
+    <p class="cta-thesis reveal" style="margin-top:18px"><span>AI reasons.</span> The protocol connects. <span>The control plane decides.</span> The user approves. Razorpay executes. The merchant creates the order. The system records the proof.</p>
+    <div class="cta-btns reveal">
+      <a class="btn btn-primary" href="/app">Open the live demo →</a>
+      <a class="btn btn-ghost" href="#proof">Verify the evidence</a>
+      <a class="btn btn-ghost" href="https://github.com/sanket-sonwane/agentic-commerce-gateway">Read the protocol</a>
+    </div>
+    <footer class="foot">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span>ACG<small>Agentic Commerce Gateway</small></span></div>
+        <p style="color:var(--text-dim);max-width:34ch">A machine-readable, safety-controlled transaction layer for AI commerce.</p>
+      </div>
+      <div><h5>Product</h5><ul><li><a href="/app">Live demo</a></li><li><a href="#journey">How it works</a></li><li><a href="#trust">Trust model</a></li><li><a href="#gallery">Inside the product</a></li></ul></div>
+      <div><h5>Evidence</h5><ul><li><a href="#proof">Proof stack</a></li><li><a href="https://github.com/sanket-sonwane/agentic-commerce-gateway/blob/submission/docs/AP2_STANDALONE_VERIFIER.md">Standalone verifier</a></li><li><a href="https://github.com/sanket-sonwane/agentic-commerce-gateway/blob/submission/docs/CONSUMER_PROVENANCE.md">Consumer provenance</a></li><li><a href="#scoreboard">Scoreboard & scope</a></li></ul></div>
+      <div><h5>Developers</h5><ul><li><a href="https://github.com/sanket-sonwane/agentic-commerce-gateway/blob/submission/README.md">README</a></li><li><a href="https://github.com/sanket-sonwane/agentic-commerce-gateway/blob/submission/protocol/protocol_spec.md">Protocol spec</a></li><li><a href="https://github.com/sanket-sonwane/agentic-commerce-gateway/blob/submission/docs/TECHNICAL.md">Technical architecture</a></li><li><a href="https://github.com/sanket-sonwane/agentic-commerce-gateway">GitHub</a></li></ul></div>
+      <div class="fine" style="grid-column:1/-1"><span>Demo runs Razorpay test mode — no real money moves here. The same control plane is built for live payments. AP2-inspired, not full AP2 compliance.</span><span>Crafted by Sanket Sonwane.</span></div>
+    </footer>
+  </div>
+</section>
+
+<script src="/landing/landing.js" defer></script>
+</body>
+</html>
